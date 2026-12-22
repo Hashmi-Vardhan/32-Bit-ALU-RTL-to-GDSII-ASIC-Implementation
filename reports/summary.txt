@@ -1,0 +1,26 @@
+      rtl  PASS 10439 checked cycles, including 10000 random requests
+   mapped  PASS 10439 checked cycles, including 10000 random requests
+   routed  PASS 10439 checked cycles, including 10000 random requests
+    prove  SAT proof finished - no model found: SUCCESS!
+   stream  [INFO] All LEF cells have matching GDS/OAS cells
+      drc      8.3s Total violations: 0
+      lvs  INFO : Congratulations! Netlists match.
+[INFO CTS-0018]     Created 9 clock buffers.
+[INFO CTS-0015]     Created 9 clock nets.
+Total number of Sinks: 99.
+[INFO GRT-0012] Found 5 antenna violations.
+[INFO GRT-0015] Inserted 5 diodes.
+DRC markers: 0
+Routed: 1
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+[INFO RCX-0045] Extract 793 nets, 4051 rsegs, 4051 caps, 7017 ccs
+worst slack max 0.6407
+worst slack min 0.0901
+tns max 0.00
+tns min 0.00
+Design area 6010 u^2 34% utilization.
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+Total wire length = 23977 um.
+Total number of vias = 5613.

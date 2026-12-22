@@ -1,0 +1,4 @@
+read_verilog rtl/alu32.v tb/formal.v
+prep -top proof -flatten
+# At time step 3, two successive active edges have occurred.
+sat -seq 3 -prove-skip 2 -prove mismatch 0 -verify -show-inputs -show-outputs -timeout 90

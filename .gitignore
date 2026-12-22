@@ -1,0 +1,5 @@
+/.tools/
+/build/
+/platform/
+__pycache__/
+*.pyc

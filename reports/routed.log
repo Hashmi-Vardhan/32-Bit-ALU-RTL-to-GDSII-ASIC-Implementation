@@ -1,0 +1,2 @@
+PASS 10439 checked cycles, including 10000 random requests
+tb/tb_alu32.sv:33: $finish called at 104396000 (1ps)

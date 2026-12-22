@@ -1,0 +1,31 @@
+Startpoint: a[9] (input port clocked by core)
+Endpoint: _1230_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.5000    0.5000 ^ input external delay
+   0.0000    0.5000 ^ a[9] (in)
+   0.0001    0.5001 ^ _1230_/D (sky130_fd_sc_hd__dfxtp_1)
+             0.5001   data arrival time
+
+   0.0000    0.0000   clock core (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk (in)
+   0.1984    0.1984 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1938    0.3922 ^ clkbuf_3_4__f_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0033    0.3956 ^ _1230_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.0500    0.4456   clock uncertainty
+   0.0000    0.4456   clock reconvergence pessimism
+  -0.0356    0.4100   library hold time
+             0.4100   data required time
+-------------------------------------------------------------
+             0.4100   data required time
+            -0.5001   data arrival time
+-------------------------------------------------------------
+             0.0901   slack (MET)
+
+

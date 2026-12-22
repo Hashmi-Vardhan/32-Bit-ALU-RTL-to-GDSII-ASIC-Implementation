@@ -1,0 +1,12 @@
+read_verilog rtl/alu32.v
+hierarchy -check -top alu32
+synth -top alu32 -flatten -noabc
+dfflibmap -liberty platform/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty platform/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -D 8500
+hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+splitnets
+clean
+read_liberty -lib -ignore_miss_func platform/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+check -assert
+tee -o reports/synthesis.rpt stat -liberty platform/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr -noexpr -nodec build/mapped.v
