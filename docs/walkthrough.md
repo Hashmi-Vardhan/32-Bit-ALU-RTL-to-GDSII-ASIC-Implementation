@@ -103,6 +103,8 @@ make routed verify
 
 The [routed netlist](../layout/routed.v) runs through the same simulation. [verify.sh](../flow/verify.sh) merges routed DEF with standard-cell GDS, checks missing and orphan cells, runs the default SKY130 HD DRC deck and compares the extracted layout to the top-level [CDL](../layout/alu32.cdl.gz) plus library device definitions. It checks the text verdicts because a deck runner may exit normally even when the comparison fails.
 
+The additional [flat DRC run](../reports/extended.log) enables the transistor-layer (FEOL) group alongside the back-end and grid checks. The [extended marker database](../reports/extended.lyrdb) records this run. OpenROAD warns that it skips some LEF58 enclosure statements without CUTCLASS. KLayout checks the GDS independently with its own rule set. Neither deck covers every foundry rule.
+
 Open [alu32.gds](../layout/alu32.gds) in KLayout. Select the `alu32` top cell and expand the hierarchy. For a wiring view, show layers 68/20 through 72/20. To inspect a cell, zoom in and enable the lower layers. The platform layer properties are in `platform/sky130hd.lyp`. Load [the DRC database](../reports/alu32.lyrdb) or decompress [the LVS database](../reports/alu32.lvsdb.gz) to review the comparisons.
 
 ## 11. Package a verified run

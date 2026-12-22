@@ -20,7 +20,7 @@ The left view shows cell footprints from the routed DEF, with fillers omitted. T
 | Final design area | 6,010 µm² · 34% utilization reported by OpenROAD | [Final implementation](reports/physical.log) |
 | 100 MHz after extraction | Setup slack +0.6407 ns · hold slack +0.0901 ns · zero total negative slack | [Setup](reports/setup.rpt) · [Hold](reports/hold.rpt) |
 | Connectivity | All nets routed · VDD and VSS connected · zero antenna violations | [Summary](reports/summary.txt) |
-| KLayout | Zero default BEOL and off-grid DRC markers · LVS matched | [DRC](reports/drc.log) · [LVS](reports/lvs.log) |
+| KLayout | Zero DRC markers in default and extended runs · LVS matched | [Default](reports/drc.log) · [FEOL enabled](reports/extended.log) · [LVS](reports/lvs.log) |
 
 **Scope.** This is a core block without pads or a package. Timing uses SKY130 HD at TT, 1.80 V, 25 °C and OpenRCX parasitics. The simulations use zero-delay cell models. Multi-corner timing, foundry signoff, silicon validation and fabrication are outside the scope of this run.
 

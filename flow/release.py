@@ -38,6 +38,7 @@ for line in ["DRC markers: 0", "Routed: 1", "Found 0 net violations.",
     require(line in physical, line)
 require("(VIOLATED)" not in physical, "slew/capacitance limits")
 require("Total violations: 0" in log("drc"), "KLayout DRC")
+require("Total violations: 0" in log("extended") and "FEOL section" in log("extended"), "Extended DRC")
 require("Netlists match." in log("lvs"), "LVS")
 require("All LEF cells have matching" in log("stream"), "cell merge")
 for sense in ("max", "min"):
@@ -50,11 +51,11 @@ for name in ["alu32.gds", "routed.v", "mapped.v"]:
 for name in ["alu32.def", "alu32.spef", "alu32.cdl"]:
     (out / (name + ".gz")).write_bytes(gzip.compress((build / name).read_bytes(), mtime=0))
 for name in ["initial.log", "physical.log", "drc.log", "lvs.log", "stream.log",
-             "alu32.vcd", "prove.log", "rtl.log", "mapped.log", "routed.log", "alu32.lyrdb"]:
+             "extended.lyrdb", "extended.log", "alu32.vcd", "prove.log", "rtl.log", "mapped.log", "routed.log", "alu32.lyrdb"]:
     shutil.copyfile(build / name, reports / name)
 (reports / "alu32.lvsdb.gz").write_bytes(gzip.compress((build / "alu32.lvsdb").read_bytes(), mtime=0))
 evidence = []
-for name in ["rtl", "mapped", "routed", "prove", "stream", "drc", "lvs"]:
+for name in ["rtl", "mapped", "routed", "prove", "stream", "drc", "extended", "lvs"]:
     evidence.extend(f"{name:>9}  {s}" for s in log(name).splitlines()
                     if any(x in s for x in ["PASS ", "SAT proof finished", "matching GDS",
                                            "Total violations:", "Netlists match."]))

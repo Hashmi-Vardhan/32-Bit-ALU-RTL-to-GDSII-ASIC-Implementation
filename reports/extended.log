@@ -1,0 +1,8 @@
+Reading build/alu32.gds ..
+    0.0s DRC section
+    0.0s FEOL section
+    5.9s BEOL section
+   15.1s FEOL section
+   15.5s OFFGRID-ANGLES section
+   15.5s Writing report database: build/extended.lyrdb ..
+   15.5s Total violations: 0

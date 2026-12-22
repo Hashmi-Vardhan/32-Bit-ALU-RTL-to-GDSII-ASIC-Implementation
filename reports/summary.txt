@@ -4,6 +4,7 @@
     prove  SAT proof finished - no model found: SUCCESS!
    stream  [INFO] All LEF cells have matching GDS/OAS cells
       drc      8.3s Total violations: 0
+ extended     15.5s Total violations: 0
       lvs  INFO : Congratulations! Netlists match.
 [INFO CTS-0018]     Created 9 clock buffers.
 [INFO CTS-0015]     Created 9 clock nets.

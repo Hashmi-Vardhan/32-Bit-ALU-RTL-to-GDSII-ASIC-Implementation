@@ -16,3 +16,11 @@ tail -n 4 build/{drc,lvs}.log
 # The deck runners can return success on a mismatch. Check their verdicts too.
 grep -Eq 'Total violations: 0$' build/drc.log
 grep -Fq 'Netlists match.' build/lvs.log
+
+# Also check transistor layers in flat mode, keeping the default run above.
+sed -e 's/^MODE = "deep"/MODE = "flat"/' -e 's/^FEOL = False/FEOL = True/' \
+    platform/drc/sky130hd_drc.py > build/sky130hd_extended.py
+python3 platform/klayout_drc.py --deck build/sky130hd_extended.py \
+    --in-gds build/alu32.gds --report-file build/extended.lyrdb | tee build/extended.log
+grep -q 'FEOL section' build/extended.log
+grep -Eq 'Total violations: 0$' build/extended.log
